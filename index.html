@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Roadside assistance</title>
   <link rel="stylesheet" href="./style.css">
+  <script defer src="./location.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -27,9 +28,19 @@
         <label>People in the car<input name="passengerCount" type="number" inputmode="numeric" min="1" max="9" required></label>
         <fieldset>
           <legend>Current location</legend>
-          <div class="pair">
-            <label>Latitude<input name="latitude" type="number" inputmode="decimal" step="any" min="-90" max="90" placeholder="52.5200" required></label>
-            <label>Longitude<input name="longitude" type="number" inputmode="decimal" step="any" min="-180" max="180" placeholder="13.4050" required></label>
+          <div class="location-picker">
+            <button type="button" class="secondary" id="device-location">Get my location</button>
+            <div id="address-search" hidden>
+              <label for="address-query">Search for an address</label>
+              <div class="search-controls">
+                <input id="address-query" type="search" autocomplete="off" placeholder="Street address or landmark">
+                <button type="button" class="secondary" id="search-address">Search</button>
+              </div>
+              <ul id="address-results" aria-label="Address search results" hidden></ul>
+            </div>
+            <div id="location-map" role="region" aria-label="Google Map showing your selected location" hidden></div>
+            <p id="location-status" role="status">Use your device location or search for an address.</p>
+            <p id="maps-error" role="status" hidden></p>
           </div>
         </fieldset>
         <button id="lookup-button">Find garages</button>

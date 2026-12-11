@@ -41,6 +41,14 @@ button {
   cursor: pointer;
 }
 .secondary { color: var(--accent); background: transparent; margin-top: .8rem; }
+.location-picker { display: grid; gap: .65rem; }
+#device-location { margin: 0; justify-self: start; }
+.search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; margin-top: .3rem; }
+.search-controls button { margin: 0; }
+#address-results { list-style: none; padding: 0; margin: .55rem 0 0; display: grid; gap: .35rem; }
+#address-results button { width: 100%; margin: 0; text-align: left; }
+#location-map { height: clamp(14rem, 45vw, 19rem); border: 1px solid var(--border); border-radius: .6rem; }
+#location-status, #maps-error { margin: 0; font-size: .9rem; }
 button:disabled { opacity: .65; cursor: default; }
 :focus-visible { outline: 3px solid #34775e; outline-offset: 3px; }
 .garage { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .65rem; padding: .7rem; cursor: pointer; }

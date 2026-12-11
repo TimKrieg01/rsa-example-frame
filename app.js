@@ -32,7 +32,7 @@ function renderGarages(garages) {
 
   document.querySelector('#selection-description').textContent = garages.length
     ? 'Select the garage you would like to use.'
-    : 'We found no garages nearby. Check your coordinates and try again.';
+    : 'We found no garages nearby. Check your selected location and try again.';
   confirm.hidden = garages.length === 0;
   document.querySelector('#garages').replaceChildren(...garages.map(garage => {
     const option = document.createElement('label');
@@ -64,11 +64,14 @@ lookup.addEventListener('submit', async event => {
     firstName: fields.get('firstName').trim(),
     lastName: fields.get('lastName').trim(),
     passengerCount: Number(fields.get('passengerCount')),
-    latitude: Number(fields.get('latitude')),
-    longitude: Number(fields.get('longitude')),
+    ...selectedLocation,
   };
   if (!lookupData.firstName || !lookupData.lastName) {
     error('Enter your first and last name.');
+    return;
+  }
+  if (!selectedLocation) {
+    error('Choose your location before looking up garages.');
     return;
   }
   pending('Finding nearby garages', 'We’re looking for garages near the location you entered.');
@@ -107,7 +110,10 @@ async function initialize() {
     }
     const session = await sdk.getSession();
     if (session.sessionStatus === 'completed') showReceipt(session.data);
-    else if (session.sessionStatus === 'open') lookupButton.disabled = false;
+    else if (session.sessionStatus === 'open') {
+      lookupButton.disabled = false;
+      setupLocation();
+    }
     else error('This session is no longer available.');
   } catch {
     error('This session could not be opened. Reload the page to try again.');

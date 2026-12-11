@@ -6,7 +6,10 @@ This static frame uses the browser SDK provided by the Frames host. The app owns
 
 1. Select the GitHub source and enter `https://github.com/TimKrieg01/rsa-example-frame` using branch `main` and the repository root.
 2. Configure the actions below using an HTTPS Avenford deployment that runs the webhook handlers. Set `FRAMES_WEBHOOK_SECRET` on Avenford to match the secret Frames uses to sign its outgoing webhooks.
-3. Sync and publish the frame. Open a session with the Frames tool. Use fictional names and try latitude `52.5200` and longitude `13.4050` to see the Berlin demo garages.
+3. Use frame ID `rsa-example-frame` and sync and publish the frame. The Frames host supplies a referrer-restricted Google Maps browser key and handles the browser location permission request.
+4. Open a session with the Frames tool. Choose **Get my location**, or search for **Alexanderplatz, Berlin** to see demo garages. Use fictional names for testing.
+
+The browser key belongs in the Frames runtime's `FRAMES_GOOGLE_MAPS_BROWSER_KEY` environment variable. Enable Maps JavaScript API and Places API (New) for the key and restrict websites to the Frames HTTPS origin.
 
 | Action ID | Avenford webhook path | Completion |
 |---|---|---|
